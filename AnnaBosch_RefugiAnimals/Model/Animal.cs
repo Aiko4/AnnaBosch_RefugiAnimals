@@ -26,12 +26,16 @@ public class Animal
     public decimal QuotaAdopcio { get; set; }
     public virtual Xip Xip { get; set; }
     public virtual Adoptant? Adoptant { get; set; }
+    public virtual Animal? Mare  { get; set; } // un animal pot no tenir cries i, per tant, no ser mare
+    public virtual ICollection<Animal> Cries  { get; set; }
 
     public Animal()
     {
         DataEntrada = DateTime.Now;
         EstaAdoptat = false;
         QuotaAdopcio = 0;
+        Cries = new HashSet<Animal>();
+
     }
     public override string ToString()
     {

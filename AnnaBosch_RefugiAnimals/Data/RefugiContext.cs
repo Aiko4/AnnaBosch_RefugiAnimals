@@ -31,5 +31,12 @@ public class RefugiContext : DbContext
             .HasForeignKey("AdoptantID")
             .IsRequired(false)
             .OnDelete(DeleteBehavior.SetNull);
+        
+        modelBuilder.Entity<Animal>()
+            .HasOne(m => m.Mare)
+            .WithMany(p => p.Cries)
+            .HasForeignKey("MareID")
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }

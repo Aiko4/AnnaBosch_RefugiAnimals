@@ -3678,19 +3678,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\annab\\.nuget\\packages\\": {}
+    "C:\\Users\\Anna\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\annab\\RiderProjects\\AnnaBosch_RefugiAnimals\\AnnaBosch_RefugiAnimals\\AnnaBosch_RefugiAnimals.csproj",
+      "projectUniqueName": "C:\\Users\\Anna\\Desktop\\AnnaBosch_RefugiAnimals\\AnnaBosch_RefugiAnimals\\AnnaBosch_RefugiAnimals.csproj",
       "projectName": "AnnaBosch_RefugiAnimals",
-      "projectPath": "C:\\Users\\annab\\RiderProjects\\AnnaBosch_RefugiAnimals\\AnnaBosch_RefugiAnimals\\AnnaBosch_RefugiAnimals.csproj",
-      "packagesPath": "C:\\Users\\annab\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\annab\\RiderProjects\\AnnaBosch_RefugiAnimals\\AnnaBosch_RefugiAnimals\\obj\\",
+      "projectPath": "C:\\Users\\Anna\\Desktop\\AnnaBosch_RefugiAnimals\\AnnaBosch_RefugiAnimals\\AnnaBosch_RefugiAnimals.csproj",
+      "packagesPath": "C:\\Users\\Anna\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Anna\\Desktop\\AnnaBosch_RefugiAnimals\\AnnaBosch_RefugiAnimals\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\annab\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\Anna\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -3757,7 +3757,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Users\\annab\\.dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Users\\Anna\\.dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

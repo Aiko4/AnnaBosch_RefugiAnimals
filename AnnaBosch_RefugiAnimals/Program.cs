@@ -83,15 +83,7 @@ namespace RefugiContext
                 ctx.Animal.Add(garfield);
                 ctx.Animal.Add(bugs);
                 ctx.Animal.Add(piolin);
-
-                Adoptant adoptant1 = new Adoptant()
-                    { DNI = "12345678j", Nom = "Marta", Cognoms = "Puig Soler", TeJardi = true };
-                Adoptant adoptant2 = new Adoptant()
-                    { DNI = "87654321X", Nom = "Pau", Cognoms = "Ferrer Vidal", TeJardi = false };
-
-                ctx.Adoptant.Add(adoptant1);
-                ctx.Adoptant.Add(adoptant2);
-
+                
                 ctx.SaveChanges();
 
                 Console.WriteLine("\n=== ANIMALS I XIPS ===");
@@ -190,6 +182,74 @@ namespace RefugiContext
                         Console.WriteLine($"  - {animal.Nom} ({animal.Especie})");
                     }
                 }
+            }
+            
+            // BLOC 3 - Exercici 2
+            using (var ctxFamilia = new Model.RefugiContext())
+            {
+                var nala = new Animal()
+                {
+                    Nom = "Nala", Especie = Especie.GOS, EsFemella = true, Pes = 22,
+                    DataNaixement = DateTime.Today.AddYears(-9), Mare = null,
+                    Xip = new Xip() { Codi = "724098100000011" }
+                };
+                var coco = new Animal()
+                {
+                    Nom = "Coco", Especie = Especie.GOS, EsFemella = true, Pes = 18,
+                    DataNaixement = DateTime.Today.AddYears(-5), Mare = nala,
+                    Xip = new Xip() { Codi = "724098100000012" }
+                };
+                var rocky = new Animal()
+                {
+                    Nom = "Rocky", Especie = Especie.GOS, EsFemella = false, Pes = 5,
+                    DataNaixement = DateTime.Today.AddMonths(-4), Mare = coco,
+                    Xip = new Xip() { Codi = "724098100000013" }
+                };
+                var bimba = new Animal()
+                {
+                    Nom = "Bimba", Especie = Especie.GOS, EsFemella = true, Pes = 4.5,
+                    DataNaixement = DateTime.Today.AddMonths(-4), Mare = coco,
+                    Xip = new Xip() { Codi = "724098100000014" }
+                };
+ 
+                ctxFamilia.Animal.Add(nala);
+                ctxFamilia.Animal.Add(coco);
+                ctxFamilia.Animal.Add(rocky);
+                ctxFamilia.Animal.Add(bimba);
+
+                ctxFamilia.SaveChanges();
+            }
+            
+            using (var ctx7 = new Model.RefugiContext())
+            {
+                //Exercici 3 - Mostrar animals
+                Console.WriteLine("\n=== EXERCICI 3: MOSTEM LLISTA D'ANIMALS AMB MARES I CRIES ===");
+                AnimalService animalService = new AnimalService(ctx7);
+                animalService.MostraAnimal("724098100000011");
+                animalService.MostraAnimal("724098100000012");
+                animalService.MostraAnimal("724098100000014");
+            }
+            
+            using (var ctx8 = new Model.RefugiContext())
+            {
+                //Exercici 4 - Canviem de mare
+                Console.WriteLine("\n=== EXERCICI 4: CANVIEM DE MARE ===");
+                AnimalService animalService = new AnimalService(ctx8);
+                animalService.CanviarMare("000000000000000", "724098100000011");   // la cria no existeix
+                animalService.CanviarMare("724098100000013", "000000000000000");   // la mare no existeix
+                animalService.CanviarMare("724098100000014", "724098100000013");   // la mare és mascle (el Rocky)
+                animalService.CanviarMare("724098100000012", "724098100000012");   // la Coco no pot ser la seva pròpia mare
+                animalService.CanviarMare("724098100000013", "724098100000012");   // el Rocky ja té la Coco de mare
+                animalService.CanviarMare("724098100000013", "724098100000011");   // tot correcte: el Rocky passa a tenir la Nala de mare
+                animalService.CanviarMare("724098100000014", null);                // tot correcte: la Bimba es queda sense mare
+
+                //abans de llegir: buida el que recorda i et força a llegir de la BD
+                ctx8.ChangeTracker.Clear();
+
+                Console.WriteLine("\nMostrem com ha quedat a la BD:");
+                animalService.MostraAnimal("724098100000011");
+                animalService.MostraAnimal("724098100000012");
+                animalService.MostraAnimal("724098100000014");
             }
         }
     }

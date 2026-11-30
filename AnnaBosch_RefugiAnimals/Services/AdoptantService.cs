@@ -18,10 +18,10 @@ public class AdoptantService
 
     public bool Adoptar(string dni, string codiXip)
     {
-        Adoptant? adoptant = _context.Adoptant.Find(dni);
+        Adoptant? adoptant = _context.Adoptant.FirstOrDefault(a => a.DNI == dni);
         if (adoptant == null) { Console.WriteLine("L'adoptant no existeix"); return false; }
 
-        Animal? animal = _context.Animal.Find(codiXip);
+        Animal? animal = _context.Animal.FirstOrDefault(a => a.Xip.Codi == codiXip);
         if (animal == null) { Console.WriteLine("L'animal no existeix"); return false; }
         if (animal.EstaAdoptat) { Console.WriteLine("L'animal ja esta adoptat"); return false; }
         if (animal.Especie == Especie.GOS && !adoptant.TeJardi) { Console.WriteLine("L'animal es un gos i l'adoptant no te jardí"); return false; }
@@ -35,7 +35,7 @@ public class AdoptantService
 
     public bool Retornar(string codiXip)
     {
-        Animal? animal = _context.Animal.Find(codiXip);
+        Animal? animal = _context.Animal.FirstOrDefault(a => a.Xip.Codi == codiXip);
         if (animal == null) { Console.WriteLine("L'animal no existeix"); return false; }
         if (!animal.EstaAdoptat) { Console.WriteLine("L'animal no esta adoptat"); return false; }
 
