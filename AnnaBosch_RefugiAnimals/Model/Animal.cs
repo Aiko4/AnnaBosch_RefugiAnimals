@@ -28,6 +28,7 @@ public class Animal
     public virtual Adoptant? Adoptant { get; set; }
     public virtual Animal? Mare  { get; set; } // un animal pot no tenir cries i, per tant, no ser mare
     public virtual ICollection<Animal> Cries  { get; set; }
+    public virtual ICollection<Voluntari> Voluntaris { get; set; }
 
     public Animal()
     {

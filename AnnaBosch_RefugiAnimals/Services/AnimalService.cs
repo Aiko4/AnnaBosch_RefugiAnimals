@@ -74,4 +74,28 @@ public class AnimalService
         _context.SaveChanges();
         return true;
     }
+
+    public void EstadistiquesPerEspecie()
+    {
+        //per cada espècie, nombre d'animals, quants estan adoptats,
+        //quants disponibles i pes mitjà; ordenat de l'espècie amb més
+        //animals a la que en té menys. Una sola consulta LINQ amb GroupBy.
+
+        var perEspecie = _context.Animal
+            .GroupBy(a => a.Especie)
+            .Select(g => new
+            {
+                Animal = g.Key,
+                NombreAnimals = g.Count(),
+                Disponible = g.Count(a => a.EstaAdoptat == false),
+                Adoptat = g.Count(a => a.EstaAdoptat == true),
+                PesMitja = g.Average(a => a.Pes)
+
+            })
+            .OrderByDescending(x => x.NombreAnimals)
+            .ToList();
+
+        foreach (var x in perEspecie)
+            Console.WriteLine($"{x.Animal}: {x.NombreAnimals} animals, {x.Disponible} disponibles, {x.Adoptat} adoptats, {x.PesMitja} pes mitjà");
+    }
 }

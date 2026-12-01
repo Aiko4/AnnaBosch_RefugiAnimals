@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AnnaBosch_RefugiAnimals")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4a0e2e4694012f522a3c80aa79373495790ec059")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b7c96260d35a8b95df1ee3f4498f174119f1992a")]
 [assembly: System.Reflection.AssemblyProductAttribute("AnnaBosch_RefugiAnimals")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AnnaBosch_RefugiAnimals")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

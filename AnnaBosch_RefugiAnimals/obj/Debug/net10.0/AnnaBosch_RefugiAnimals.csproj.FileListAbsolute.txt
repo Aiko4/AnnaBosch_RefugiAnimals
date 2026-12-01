@@ -317,3 +317,4 @@ C:\Users\Anna\Desktop\AnnaBosch_RefugiAnimals\AnnaBosch_RefugiAnimals\obj\Debug\
 C:\Users\Anna\Desktop\AnnaBosch_RefugiAnimals\AnnaBosch_RefugiAnimals\obj\Debug\net10.0\AnnaBosch_RefugiAnimals.pdb
 C:\Users\Anna\Desktop\AnnaBosch_RefugiAnimals\AnnaBosch_RefugiAnimals\obj\Debug\net10.0\AnnaBosch_RefugiAnimals.genruntimeconfig.cache
 C:\Users\Anna\Desktop\AnnaBosch_RefugiAnimals\AnnaBosch_RefugiAnimals\obj\Debug\net10.0\ref\AnnaBosch_RefugiAnimals.dll
+C:\Users\annab\RiderProjects\AnnaBosch_RefugiAnimals\AnnaBosch_RefugiAnimals\obj\Debug\net10.0\AnnaBosch_RefugiAnimals.sourcelink.json

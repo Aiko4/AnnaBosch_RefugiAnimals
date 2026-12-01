@@ -10,6 +10,7 @@ public class RefugiContext : DbContext
     public DbSet<Animal> Animal { get; set; }
     public DbSet<Xip> Xip { get; set; }
     public DbSet<Adoptant> Adoptant { get; set; }
+    public DbSet<Voluntari>  Voluntari { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -38,5 +39,10 @@ public class RefugiContext : DbContext
             .HasForeignKey("MareID")
             .IsRequired(false)
             .OnDelete(DeleteBehavior.SetNull);
+        
+        modelBuilder.Entity<Animal>()
+            .HasMany(p => p.Voluntaris)
+            .WithMany(m => m.Animals)
+            .UsingEntity(j => j.ToTable("Cura"));
     }
 }
