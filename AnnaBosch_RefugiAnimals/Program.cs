@@ -1,4 +1,5 @@
 ﻿using AnnaBosch_RefugiAnimals.AnnaBosch_RefugiAnimals.Model;
+using AnnaBosch_RefugiAnimals.Services;
 using RefugiContext.Services;
 
 namespace RefugiContext
@@ -337,7 +338,7 @@ namespace RefugiContext
                 Console.WriteLine("\n=== ANIMALS PER ESPÈCIE ===");
                 animalService.EstadistiquesPerEspecie();
             }
-
+            /*
             // esborrem a la Nala
             using (var ctx10 = new Model.RefugiContext())
             {
@@ -358,6 +359,7 @@ namespace RefugiContext
                 // els animals passen a tenir com a Adoptant = null pero EstatAdoptat no s'actualitza
             }
 
+
             // esborrem un voluntari
             using (var ctx12 = new Model.RefugiContext())
             {
@@ -366,6 +368,64 @@ namespace RefugiContext
                 ctx12.SaveChanges();
                 // quan borrem un voluntari que té animals assignats, es borra automaticament qualsevol registre a Cura on aquell voluntari hi apareix
             }
+            */
+
+            // llistar animals sense adoptar o amb cries sense adoptar
+            using (var ctx13 = new Model.RefugiContext())
+            {
+                AdoptantService adoptantService = new AdoptantService(ctx13);
+                adoptantService.Adoptar("12345678Z", "724098100000011");
+                AnimalService animalService = new AnimalService(ctx13);
+                List<Animal> senseAdoptar = animalService.AnimalsPendents();
+                
+                Console.WriteLine("\n=== ANIMALS SENSE ADOPTAR O AMB CRIES SENSE ADOPTAR ===");
+                foreach (var a in senseAdoptar)
+                {
+                    Console.WriteLine($"{a}");
+                }
+
+                ctx13.SaveChanges();
+
+            }
+
+            // llistar voluntaris
+            using (var ctx14 = new Model.RefugiContext())
+            {
+                VoluntariService voluntariService = new VoluntariService(ctx14);
+                Console.WriteLine("\n=== LLISTAT DE VOLUNTARIS ===");
+                voluntariService.LlistatVoluntaris(1);
+            }
+            
+            // generar visites
+            using (var ctx15 = new Model.RefugiContext())
+            {
+                VisitaService visitaService = new VisitaService(ctx15);
+                Console.WriteLine("\n=== GENERAR VISITES ===");
+                visitaService.GenerarVisites(30);
+            }
+            
+            
+            // EXPERIMENT esborrar un animal amb visites -> LES VISITES D'AQUELL ANIMAL S'ESBORREN
+            using (var ctx16 = new Model.RefugiContext())
+            {
+                Console.WriteLine("\n=== ESBORRAR UN ANIMAL AMB VISITES ===");  // si fiquem la relacio com a RESTRICT, el programa peta
+                Animal? animal = ctx16.Animal.Single(a => a.Nom == "Nala");
+                ctx16.Animal.Remove(animal);
+                VisitaService visitaService = new VisitaService(ctx16);
+                visitaService.GenerarVisites(30);
+            }
+            
+            /*
+            // OPCIONAL (no esta acabat)
+            using (var ctx17 = new Model.RefugiContext())
+            {
+                Console.WriteLine("\n=== ESBORRAR UN ANIMAL AMB VISITES ===");  // si fiquem la relacio com a RESTRICT, el programa peta
+                VoluntariService voluntariService = new VoluntariService(ctx17);
+                voluntariService.AssignarAnimal("Nuria", "724098100000011");
+                voluntariService.AssignarAnimal("Joan", "724098100000012");
+                voluntariService.VoluntarisDeSeniors();
+            }
+            */
         }
     }
 }

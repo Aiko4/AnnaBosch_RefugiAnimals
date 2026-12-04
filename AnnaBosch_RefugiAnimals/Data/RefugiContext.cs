@@ -1,4 +1,5 @@
 ﻿using AnnaBosch_RefugiAnimals.AnnaBosch_RefugiAnimals.Model;
+using AnnaBosch_RefugiAnimals.Model;
 using Microsoft.EntityFrameworkCore;
 
 namespace Model;
@@ -11,7 +12,8 @@ public class RefugiContext : DbContext
     public DbSet<Xip> Xip { get; set; }
     public DbSet<Adoptant> Adoptant { get; set; }
     public DbSet<Voluntari>  Voluntari { get; set; }
-
+    public DbSet<Visita>  Visita { get; set; }
+    
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         if (!optionsBuilder.IsConfigured) optionsBuilder.UseSqlite("Data Source=RefugiAnimals.db").UseLazyLoadingProxies(); 
@@ -44,5 +46,12 @@ public class RefugiContext : DbContext
             .HasMany(p => p.Voluntaris)
             .WithMany(m => m.Animals)
             .UsingEntity(j => j.ToTable("Cura"));
+        
+        modelBuilder.Entity<Visita>()
+            .HasOne(m => m.Animal)
+            .WithMany(p => p.Visites)
+            .HasForeignKey("AnimalID")
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

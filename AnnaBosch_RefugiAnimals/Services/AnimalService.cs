@@ -98,4 +98,11 @@ public class AnimalService
         foreach (var x in perEspecie)
             Console.WriteLine($"{x.Animal}: {x.NombreAnimals} animals, {x.Disponible} disponibles, {x.Adoptat} adoptats, {x.PesMitja} pes mitjà");
     }
+
+    public List<Animal> AnimalsPendents()
+    {
+        return _context.Animal
+            .Where(a => !a.EstaAdoptat || a.Cries.Any(m => !m.EstaAdoptat))
+            .ToList<Animal>();
+    }
 }

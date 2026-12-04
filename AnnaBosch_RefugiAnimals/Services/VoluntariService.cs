@@ -40,4 +40,33 @@ public class VoluntariService
         Console.WriteLine("Voluntari " + nomVoluntari + " desassignat de l'animal amb xip " + codiXip);
         return true;
     }
+
+    public void LlistatVoluntaris(int minAnimals)
+    {
+        var llista = _context.Voluntari
+            .Where(v => v.Animals.Count >= minAnimals)
+            .OrderByDescending(v => v.Animals.Count)
+            .Select(p => new { p.Nom, p.Torn, Animal = p.Animals.Count })
+            .ToList();
+        
+        int n = 1;
+        foreach (var x in llista)
+        {
+            Console.WriteLine($"{n}. {x.Nom} ({x.Torn}) - Animals: {x.Animal}");
+            n++;
+        }
+    }
+    
+    /*
+    
+    public List<Voluntari> VoluntarisDeSeniors()
+    {
+        Animal? animal = _context.Animal.Single();
+        int edat = DateTime.Now.Year - animal.DataNaixement.Year;
+        return _context.Animal
+            .Where()
+            .ToList();
+    }
+    
+    */
 }
